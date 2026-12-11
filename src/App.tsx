@@ -178,6 +178,21 @@ export default function App() {
 
   useEffect(() => {
     warmBrowserTTS();
+
+    // If hosted statically (e.g., GitHub Pages /docs) without backend API, enable local mode seamlessly
+    fetch('/api/health')
+      .then(async (res) => {
+        const ct = res.headers.get('content-type') || '';
+        if (!res.ok || !ct.includes('application/json')) {
+          setEngineChoice('offline');
+        }
+      })
+      .catch(() => {
+        if (!navigator.onLine) {
+          setEngineChoice('offline');
+        }
+      });
+
     return () => {
       blobUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
       if (audioPlayerRef.current) audioPlayerRef.current.pause();
@@ -424,6 +439,19 @@ export default function App() {
               })),
           }),
         });
+
+        const ct = res.headers.get('content-type') || '';
+        if (res.status === 404 || res.status === 405 || !ct.includes('application/json')) {
+          setEngineChoice('offline');
+          if (payload.textInput) {
+            runOfflineFallback(payload.textInput, payload.speakerMode, perfStart);
+          } else {
+            setErrorMessage(
+              'تم التحويل للوضع المحلي على هذه الاستضافة؛ اضغط زر التحدث أو استخدم المحادثة التلقائية بدون نت.',
+            );
+          }
+          return;
+        }
 
         const data = (await res.json()) as InterpretResponsePayload;
 
