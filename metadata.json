@@ -1,0 +1,6 @@
+{
+  "name": "ترجمان | المترجم الصوتي الفوري ثنائي الاتجاه",
+  "description": "منصة ترجمة صوتية فورية تكتشف لغة المتحدث الآخر تلقائياً وتترجم الحديث وتنطقه بين العربية وأي لغة أخرى.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

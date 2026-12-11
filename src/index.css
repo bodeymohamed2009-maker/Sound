@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-latin {
+    font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes transitShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes transitGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(13, 148, 136, 0.35), 0 8px 24px rgba(15, 23, 42, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(79, 70, 229, 0.55), 0 10px 30px rgba(13, 148, 136, 0.28);
+  }
+}
+
+.transit-glow-border {
+  background: linear-gradient(120deg, #0d9488, #2563eb, #7c3aed, #0d9488);
+  background-size: 250% 250%;
+  animation: transitShimmer 4.5s ease infinite, transitGlowPulse 3.2s ease-in-out infinite;
+}
+
+.transit-shine-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.transit-shine-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  animation: shineSweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  45%, 100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Clean RTL/Arabic Leaflet override for Google-Maps-like crispness */
+.leaflet-container {
+  font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  padding: 2px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
